@@ -1,0 +1,31 @@
+\section{Computational Verification}
+
+In addition to the mathematical argument, we use an exact minimax
+computation to check the game burning numbers of path graphs \(P_n\) for
+\(1\le n\le 26\). The computation models the game as a finite two-player
+perfect-information game. At each state, the spreading phase is applied
+first, followed by the selection of an unburned vertex by the player whose
+turn it is. Burner's choices are evaluated by minimization, whereas
+Staller's choices are evaluated by maximization. The resulting values are
+exact up to the finite-state search over reachable positions.
+
+The computation reproduces the bounds of Theorem~15 and yields, in
+particular,
+\[
+b_g(P_{12})=4
+\qquad\text{and}\qquad
+b_g(P_{23})=6.
+\]
+The value \(b_g(P_{12})=4\) contradicts the formula stated in Question~22;
+the \(P_{12}\) case is also certified by the explicit four-round strategy in
+Section~\ref{sec:counterexample}. The computation is an additional
+finite-state check of the mathematical argument; it is not used as a
+substitute for the proof.
+
+The source code, exact values, raw computational data, and a SHA-256
+manifest are available at
+\begin{center}
+    \url{[INSERT REPOSITORY URL]}
+\end{center}
+The repository also contains exploratory experiments on three-leg spiders
+and candidate potential functions; these are not used in the proof.

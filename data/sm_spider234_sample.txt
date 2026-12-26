@@ -1,0 +1,5 @@
+graph,starter,value,raw_states,after_states,burner_states,burner_multi,burner_avg_opt,staller_states,staller_multi,staller_avg_opt,fixed_burner_val,fixed_staller_val
+1,B,4,229,81,73,66,2.80822,83,41,2.13253,4,4
+  collision B: 0 2 5 9
+1,S,5,229,81,83,40,1.87952,73,51,2.32877,5,5
+  collision S: 2 0 4 8
