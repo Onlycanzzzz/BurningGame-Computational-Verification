@@ -28,6 +28,11 @@ problem.
 
 ```text
 BurningGame_Project/
+├── paper/
+│   ├── The Game Burning Number of P_{12}.tex
+│   ├── The Game Burning Number of P_{12}.pdf
+│   ├── The Game Burning Number of P_{12}.bbl
+│   └── references.bib
 ├── src/
 │   ├── burning_game.hpp       # exact minimax engine
 │   ├── minimax.cpp            # value / path / trace CLI
@@ -61,7 +66,8 @@ BurningGame_Project/
 └── LICENSE
 ```
 
-The downloaded paper files are not redistributed here; the reference is
+The manuscript itself is under `paper/`. The source files of the referenced
+paper are not redistributed here; the reference is
 
 > N. Chiarelli, V. Iršič, M. Jakovac, W. B. Kinnersley, M. Mikalački,
 > *The burning game on graphs*, arXiv:2409.11328v2.

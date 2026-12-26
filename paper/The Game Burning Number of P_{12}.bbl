@@ -1,0 +1,10 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{CIJ{\etalchar{+}}26}
+
+\bibitem[CIJ{\etalchar{+}}26]{burninggame}
+Nina Chiarelli, Vesna {Ir{\v{s}}i{\v{c}} Chenoweth}, Marko Jakovac, William~B.
+  Kinnersley, and Mirjana Mikala{\v{c}}ki.
+\newblock The burning game on graphs.
+\newblock {\em Discrete Mathematics}, 349(5):115027, 2026.
+
+\end{thebibliography}

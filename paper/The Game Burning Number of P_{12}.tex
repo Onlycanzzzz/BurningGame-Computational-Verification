@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\title{The Game Burning Number of \(P_{12}\)}
+
+\author{
+	Zisheng Guo\\
+}
+
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+	
+	\maketitle
+	
+	\begin{abstract}
+		The game burning number of a graph is a parameter arising
+		from a two-player graph burning process.
+		
+		In \emph{The Burning Game on Graphs}\cite{burninggame}, the authors posed
+		Question 22, asking whether a certain formula determines
+		the exact game burning number of every path graph.
+		
+		In this note, we determine the game burning number of
+		the path \(P_{12}\). We prove that
+		\[
+		b_g(P_{12})=4.
+		\]
+		The upper bound follows from an explicit strategy for
+		Burner, while the matching lower bound follows from
+		a general lower bound established in the original paper.
+		
+		However, the formula proposed in Question 22 predicts
+		\(b_g(P_{12})=5\). Thus, our result provides a
+		counterexample to the proposed formula.
+	\end{abstract}
+	
+	\section{Introduction}
+	
+	Graph burning is a process in which a fire spreads through
+	a graph over discrete time steps. The burning game is a
+	two-player variant of this process, involving two players
+	called Burner and Staller.
+	
+	The game burning number of a graph \(G\), denoted by
+	\(b_g(G)\), is the number of rounds required to burn all
+	vertices of \(G\), assuming that Burner moves first and
+	both players play optimally. Burner aims to minimize the
+	duration of the game, whereas Staller aims to maximize it.
+	
+	Chiarelli et al. studied this game in
+	\emph{The Burning Game on Graphs} and established
+	general bounds for the game burning number of path graphs.
+	In particular, their Theorem 15 gives lower and upper
+	bounds that differ by at most one.
+	
+	In Section 5 of that paper, the authors posed Question 22,
+	asking whether a proposed formula gives the exact value
+	of \(b_g(P_n)\) for every positive integer \(n\).
+	
+	The purpose of this note is to determine the exact value
+	for \(P_{12}\). Our main result is the following.
+	
+	\begin{theorem}
+		\[
+		b_g(P_{12})=4.
+		\]
+	\end{theorem}
+	
+	Since the formula in Question 22 predicts the value
+	\(5\) for \(P_{12}\), this theorem gives a counterexample
+	to the proposed formula.
+	
+	\section{Preliminaries}
+	
+	\subsection{The Burning Game}
+	
+	Let \(G\) be a finite simple graph. Initially, all vertices
+	are unburned.
+	
+	The game proceeds in rounds. Each round consists of two
+	phases:
+	
+	\begin{enumerate}[label=(\arabic*)]
+		\item \textbf{Spreading phase:}
+		Every unburned vertex adjacent to a burned vertex
+		becomes burned.
+		
+		\item \textbf{Selection phase:}
+		The player whose turn it is chooses one unburned
+		vertex and burns it.
+	\end{enumerate}
+	
+	Burned vertices remain burned throughout the game.
+	
+	The first round consists only of the selection phase,
+	since initially no vertex is burned. The game ends as
+	soon as every vertex is burned. In particular, the final
+	round may end immediately after the spreading phase.
+	
+	The players alternate turns, with Burner moving first.
+	Burner tries to minimize the number of rounds, while
+	Staller tries to maximize it.
+	
+	We denote the resulting optimal game length by
+	\(b_g(G)\).
+	
+	\subsection{Path Graphs and Notation}
+	
+	Let \(P_n\) denote the path graph on \(n\) vertices.
+	
+	Throughout this paper, we label the vertices of \(P_{12}\)
+	consecutively as
+	\[
+	V(P_{12})=\{0,1,\ldots,11\},
+	\]
+	with edges
+	\[
+	E(P_{12})=\{\{i,i+1\}:0\leq i<11\}.
+	\]
+	
+	For a set \(S\subseteq V(P_{12})\), let
+	\(N[S]\) denote its closed neighborhood.
+	
+	Thus, after a spreading phase, the set of burned vertices
+	is enlarged from \(S\) to \(N[S]\).
+	
+	\subsection{A Known Lower Bound}
+	
+	We use the following lower bound from Theorem 15
+	of Chiarelli et al.
+	
+	\begin{theorem}[Chiarelli et al., Theorem 15]
+		For every positive integer \(n\),
+		\[
+		b_g(P_n)\geq
+		\left\lceil\sqrt{2n+1}-1\right\rceil.
+		\]
+	\end{theorem}
+	
+	In particular, for \(n=12\),
+	\[
+	\begin{aligned}
+		b_g(P_{12})
+		&\geq
+		\left\lceil\sqrt{2\cdot12+1}-1\right\rceil\\
+		&=\lceil 5-1\rceil\\
+		&=4.
+	\end{aligned}
+	\]
+	
+	Therefore, it remains to prove that Burner can finish
+	the game within four rounds.
+	
+	\section{An Upper Bound for \(P_{12}\)}
+	
+	We now construct an explicit strategy for Burner.
+	
+	\begin{lemma}
+		Burner has a strategy that guarantees that the game
+		on \(P_{12}\) ends within four rounds.
+	\end{lemma}
+	
+	\begin{proof}
+		
+		Label the vertices of \(P_{12}\) by
+		\(0,1,\ldots,11\), in this order.
+		
+		In the first round, Burner burns vertex \(4\).
+		
+		At the beginning of the second round, the spreading
+		phase burns vertices \(3,4,5\). Hence, Staller must
+		choose one of
+		\[
+		0,1,2,6,7,8,9,10,11.
+		\]
+		
+		Burner's strategy in the third round is described
+		in the following table.
+		
+		\begin{center}
+			\resizebox{\textwidth}{!}{%
+			\begin{tabular}{c|c|c}
+				\toprule
+				Staller's second-round move
+				& Burner's third-round move
+				& Unburned vertices after the
+				fourth-round spreading phase\\
+				\midrule
+				\(0,1,2\) & \(9\) & \(\{11\}\)\\
+				\(6,7,8\) & \(10\) & \(\{0\}\)\\
+				\(9,10\) & \(0\) & \(\varnothing\)\\
+				\(11\) & \(0\) & \(\{8\}\)\\
+				\bottomrule
+			\end{tabular}
+			}
+		\end{center}
+		
+		To verify the table, observe that the spreading phase
+		of the third round takes place before Burner's move.
+		After this spreading phase and Burner's selection,
+		the spreading phase of the fourth round leaves at most
+		one vertex unburned, as listed in the table.
+		
+		Consequently, if one vertex remains unburned after
+		the fourth-round spreading phase, Staller can burn
+		that vertex in the selection phase of the fourth round.
+		
+		Thus, regardless of Staller's second-round choice,
+		the entire graph is burned by the end of the fourth
+		round.
+		
+		Therefore,
+		\[
+		b_g(P_{12})\leq 4.
+		\]
+	\end{proof}
+	
+	\section{The Exact Value}
+	
+	We can now establish the main theorem.
+	
+	\begin{theorem}
+		The game burning number of the path \(P_{12}\) is
+		\[
+		\boxed{b_g(P_{12})=4.}
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		By the known lower bound,
+		\[
+		b_g(P_{12})\geq 4.
+		\]
+		
+		By the strategy constructed in the previous section,
+		\[
+		b_g(P_{12})\leq 4.
+		\]
+		
+		Combining these inequalities gives
+		\[
+		b_g(P_{12})=4.
+		\]
+	\end{proof}
+	
+	\section{A Counterexample to Question 22}
+	
+	We now compare our result with the formula proposed
+	in Question 22 of Chiarelli et al.
+	
+	The proposed formula states that
+	\[
+	b_g(P_n)=
+	\begin{cases}
+		\left\lceil\sqrt{2n+1}-1\right\rceil,
+		&
+		n=\dfrac{k(k+1)}{2}+1
+		\text{ for some }k\geq2,\\[6pt]
+		\left\lceil\sqrt{2n+\dfrac14}-\dfrac12\right\rceil,
+		&
+		\text{otherwise}.
+	\end{cases}
+	\]
+	
+	For \(n=12\), there is no integer \(k\geq2\) satisfying
+	\[
+	12=\frac{k(k+1)}2+1.
+	\]
+	
+	Therefore, the second case applies. It predicts
+	\[
+	\begin{aligned}
+		b_g(P_{12})
+		&=
+		\left\lceil
+		\sqrt{2\cdot12+\frac14}-\frac12
+		\right\rceil\\
+		&=
+		\left\lceil
+		\sqrt{24.25}-0.5
+		\right\rceil\\
+		&=5.
+	\end{aligned}
+	\]
+	
+	However, our main theorem establishes that
+	\[
+	b_g(P_{12})=4.
+	\]
+	
+	Hence, the formula proposed in Question 22 does not hold
+	for all path graphs.
+	
+	In particular, \(P_{12}\) is a counterexample to
+	Question 22.
+	
+	\section{Computational Verification}
+	
+	In addition to the mathematical argument, we use an
+	exact minimax computation to investigate the game
+	burning numbers of small path graphs.
+	
+	The computation models the game as a finite
+	two-player perfect-information game. At each state,
+	the spreading phase is applied first, followed by
+	the selection of an unburned vertex by the player
+	whose turn it is.
+	
+	Burner's choices are evaluated by minimization,
+	whereas Staller's choices are evaluated by maximization.
+	
+	The computation is intended as an independent
+	consistency check of the mathematical argument.
+	It is not used as a substitute for the proof above.
+	
+	The source code and additional computational data
+	are available at:
+	
+	\begin{center}
+		\url{https://github.com/Onlycanzzzz/BurningGame-Computational-Verification}
+	\end{center}
+	
+	\section{Conclusion}
+	
+	We have determined the game burning number of
+	the path \(P_{12}\), proving that
+	\[
+	b_g(P_{12})=4.
+	\]
+	
+	This value contradicts the formula proposed in
+	Question 22 of \emph{The Burning Game on Graphs},
+	which predicts \(5\).
+	
+	Thus, \(P_{12}\) provides a counterexample to the
+	proposed formula.
+	
+	It remains an interesting problem to determine
+	the exact values of \(b_g(P_n)\) for general path
+	graphs and to understand the behavior of the
+	game burning number beyond the bounds currently
+	known.
+	
+	\section*{Declaration of AI Assistance}
+	
+	During the preparation of this manuscript, the author used DeepSeek Harness (deepseek-flash) and ChatGPT (OpenAI, GPT-6) as AI-assisted tools.
+	
+	DeepSeek was used for literature and source retrieval, implementation and execution of exact minimax and state-machine computations, data generation and tabulation, testing candidate potential functions, and computational assistance. ChatGPT was used for mathematical discussions, assistance in developing and checking the proof, manuscript organization, LaTeX preparation, and editorial assistance.
+	
+	The author selected \(P_{12}\) as the primary object of investigation and proposed and constructed the four-round strategy for Burner presented in this manuscript. The research also involved discussions with AI tools concerning the mathematical arguments and their presentation.
+	
+	The author is responsible for the final mathematical claims, the verification of the proof and computational results, and the contents of the submitted manuscript. AI tools are not authors of this work.
+	
+\bibliographystyle{plain}
+\bibliography{references}
+	
+\end{document}
+```
